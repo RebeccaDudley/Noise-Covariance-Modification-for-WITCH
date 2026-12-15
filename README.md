@@ -7,12 +7,15 @@ Use the `AA_night` four-way `map_srcfree` and `ivar` products for the matching
 array, frequency, and split or coadd. WITCH uses the Stokes I plane of the
 source-subtracted maps.
 
-The box below covers the cluster and background regions in both the standard
-and generated A3016–A3017 covariance configs. Use the same box for every product.
-Keep the output filenames in `base_A3016-3017.yaml` when regenerating its inputs.
+The checked-in PA5 f090 and PA4 f150 cutouts use the box below, which
+covers every 2° cluster and background tile in both covariance configs.
+If you move the background centers, update the bounds to cover their full
+tiles. When regenerating, use the same box for every split and coadd map
+and inverse-variance product, and keep the output filenames in
+`base_A3016-3017.yaml`.
 
 ```sh
-python generate_act_cutouts.py --box 35.90 -42.49 36.78 -41.59 --temperature-only \
+python generate_act_cutouts.py --box 33.24 -44.09 39.45 -39.93 --temperature-only \
   --product /path/to/act_dr6.02_std_AA_night_pa5_f090_4way_coadd_map_srcfree.fits \
     "ACT_splits+coadds/pa5_f090/act_cut_cmb_night_pa5_f090_3pass_4way_coadd_map_srcfree.fits" \
   --product /path/to/act_dr6.02_std_AA_night_pa5_f090_4way_coadd_ivar.fits \
@@ -24,11 +27,21 @@ pixel grid and writes the adjusted celestial WCS. A thumbnail whose FITS
 footprint is centered on (0°, 0°) cannot be used as the source for this field.
 
 Regenerate the covariance arrays after replacing the inputs.
-The cluster box sets the tile dimensions on the first covariance dataset's
-coadd grid. Each even axis is shortened by one pixel so the tile has a central
-pixel. Background and sampled tiles use the same odd dimensions. The FITS
-inputs must share the reference pixel grid. When fitting, use the same odd tile
-geometry for the data and the covariance.
+`covariance_regions.cluster.width` sets the cluster box width in degrees
+of RA and Dec on the first covariance dataset's coadd grid. The supplied
+A3016–A3017 configs use 2.0° before pixel rounding. Each even
+axis is shortened by one pixel so the tile has a central pixel. Background
+and sampled tiles use the same odd dimensions.
+
+The four background tiles sit in pairs on either side of the cluster, with
+at least 0.05° of separation along RA or Dec before pixel rounding. Edit
+their sky coordinates in `covariance_A3016-3017.yaml` and run
+`python generate_covariance_yaml.py` to update the generated config.
+When fitting, use the same odd tile geometry for the data and the covariance.
+
+`apod_pix` requests a cosine taper width per edge in pixels. The covariance
+calculation caps it at one quarter of the shorter tile axis, rounded down.
+For example, a request for 20 pixels on a 23 × 23 tile uses 5 pixels per edge.
 
 ```sh
 python cov_maker.py --config covariance_A3016-3017.yaml --cov covariances
