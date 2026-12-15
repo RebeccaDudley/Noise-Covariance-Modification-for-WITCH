@@ -1,25 +1,22 @@
 base: base_A3016-3017.yaml
 covariance_regions:
   cluster:
-    ra: 36.3375
-    dec: -42.00833333
-    width: 0.2
-    region_center_ra: 36.3375
-    region_center_dec: -42.00833333
-    region_width: 0.2
+    ra: 36.342
+    dec: -42.008
+    width: 2.0
   background:
-  - ra: 36.04
-    dec: -41.71083333
-    width: 0.2
-  - ra: 36.635
-    dec: -41.71083333
-    width: 0.2
-  - ra: 36.04
-    dec: -42.30583333
-    width: 0.2
-  - ra: 36.635
-    dec: -42.30583333
-    width: 0.2
+  - ra: 34.292
+    dec: -40.983
+    width: 2.0
+  - ra: 38.392
+    dec: -40.983
+    width: 2.0
+  - ra: 34.292
+    dec: -43.033
+    width: 2.0
+  - ra: 38.392
+    dec: -43.033
+    width: 2.0
 covariance_datasets:
 - act_f090
 - act_f150
